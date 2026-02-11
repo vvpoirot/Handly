@@ -51,14 +51,18 @@ public class MainActivity extends AppCompatActivity {
 		}
 	}
 	
+	private void alertNotif(String message) {
+		new AlertDialog.Builder(this)
+			.setMessage(message)
+			.setPositiveButton("Ok", null)
+			.show();
+	}
+
 	public class ImageChangeBroadcastReceiver extends BroadcastReceiver {
 		@Override
 		public void onReceive(Context context, Intent intent) {
 			String appName = intent.getStringExtra("Notification Author");
-		    new AlertDialog.Builder(MainActivity.this)
-		        .setMessage(appName + ": New notif received")
-		    	.setPositiveButton("Ok", null)
-		    	.show();
+			alertNotif(appName + " : New notif received");
 		}
 	}
 }
